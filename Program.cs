@@ -1,5 +1,13 @@
+using BackstageSSPPoC.Common;
+using Humanizer;
+using Serilog;
+
+var startedAt = DateTime.UtcNow;
+
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog((ctx, cfg) => cfg.WriteTo.Console());
 var app = builder.Build();
+app.UseSerilogRequestLogging();
 
 var prefix = Environment.GetEnvironmentVariable("URL_PREFIX");
 if (!string.IsNullOrEmpty(prefix)) app.UsePathBase(prefix);
@@ -14,7 +22,10 @@ app.MapGet("/health", () => Results.Ok(new { status = "UP" }));
 app.MapGet("/api/info", () => Results.Ok(new
 {
     environment = Environment.GetEnvironmentVariable("APP_ENV") ?? "local",
-    deployedAt = DateTime.UtcNow
+    deployedAt = DateTime.UtcNow,
+    uptime = (DateTime.UtcNow - startedAt).Humanize(2),
+    title = "pipeline_test_successful".Humanize(LetterCasing.Title),
+    privateLib = Greeter.Hello("DSSP")
 }));
 app.MapGet("/api/tasks", () => tasks);
 app.MapPost("/api/tasks", (NewTask t) =>
