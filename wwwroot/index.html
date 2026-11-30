@@ -63,8 +63,11 @@
   }
   async function del(id) { await fetch(base + 'api/tasks/' + id, { method: 'DELETE' }); load(); }
 
-  api('api/info').then(i => document.getElementById('foot').textContent =
-    `Env: ${i.environment} | Deployed at: ${new Date(i.deployedAt).toLocaleString()}`);
+  api('api/info').then(i => {
+    document.querySelector('.ok').textContent = '.NET ' + i.title + ' | ' + i.privateLib;
+    document.getElementById('foot').textContent =
+      `Env: ${i.environment} | Uptime: ${i.uptime} | Deployed at: ${new Date(i.deployedAt).toLocaleString()}`;
+  });
   load();
 </script>
 </body>
