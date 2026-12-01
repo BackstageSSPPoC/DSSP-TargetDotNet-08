@@ -7,16 +7,16 @@ metadata:
     backstage.io/kubernetes-id: DSSP-TargetDotNet-08
     sonarqube.org/project-key: dssp-targetdotnet-08
     github.com/project-slug: BackstageSSPPoC/DSSP-TargetDotNet-08
-    argocd/app-name: dssp-targetdotnet-08-dev
+    argocd/app-name: dssp-targetdotnet-08-qa
     prometheus.io/rule: "kube_pod_status_phase{pod=~'dssp-targetdotnet-08.*'}|phase,kube_pod_container_status_restarts_total{pod=~'dssp-targetdotnet-08.*'}|container"
     prometheus.io/alert: "KubePodCrashLooping,KubeDeploymentReplicasMismatch,KubePodNotReady,KubeContainerWaiting,KubeContainerOOMKilled,KubeDeploymentRolloutStuck"
-    prometheus.io/labels: "namespace=dev"
-    grafana/overview-dashboard: 'http://34.29.242.32/grafana/d/ffuuiuytw0f0gb/backstage-view?var-pod_prefix=dssp-targetdotnet-08&var-namespace=dev&kiosk' 
+    prometheus.io/labels: "namespace=qa"
+    grafana/overview-dashboard: 'http://34.29.242.32/grafana/d/ffuuiuytw0f0gb/backstage-view?var-pod_prefix=dssp-targetdotnet-08&var-namespace=qa&kiosk' 
   tags:
     - dotnet
     - scaffolded
 spec:
   type: service
-  lifecycle: Dev
+  lifecycle: QA
   owner: user:default/chaitanya-shekhar-pandey
   system: dssp-platform
