@@ -17,8 +17,8 @@ on:
 env:
   APP_NAME: dssp-targetdotnet-08
   DOCKER_IMAGE: chaitanyapandeygspann/dssp-targetdotnet-08
-  DEPLOY_ENV: uat
-  DEPLOY_NAMESPACE: uat
+  DEPLOY_ENV: dev
+  DEPLOY_NAMESPACE: dev
   APP_PORT: "8080"
   REPLICAS: "1"
   GH_TOKEN: ${{ secrets.GHCR_PAT }}
